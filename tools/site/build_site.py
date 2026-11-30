@@ -617,12 +617,16 @@ that page.{" The picture is the last screen of the game's run, on an ST with TOS
 
 # --- The tools ------------------------------------------------------------------------------------
 
+# the archive.org scripts: kept in the repository, not listed on the site
+NOT_LISTED = {"archive_set.py", "archive_items.py", "archive_upload.py", "publishers.py"}
+
+
 def tools_page() -> str:
     doc = Doc((REPO / "tools" / "dev" / "README.md").read_text())
     rows = []
-    for f in sorted((REPO / "tools" / "survey").glob("*.py")) + sorted((REPO / "tools").glob("*.py")) + [Path(__file__).resolve()]:
+    for f in sorted((REPO / "tools" / "survey").glob("*.py")) + sorted((REPO / "tools").glob("*.py")):
         m = re.search(r'^"""(.*?)"""', f.read_text(), re.S | re.M)
-        if not m:
+        if not m or f.name in NOT_LISTED:
             continue
         text = m.group(1).strip().split("\n\n")
         first = re.sub(r"^tools/\S+: ", "", text[0].replace("\n", " "))
