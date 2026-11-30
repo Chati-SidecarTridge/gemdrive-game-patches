@@ -166,8 +166,8 @@ git-ignored** and lives only on this Mac.
   has no `docs/`. Inline the information itself.
 - Traceability runs the other way: once work lands, record the commit hash in the planning note.
 - `make tag` refuses to release while
-  `git grep -IiE "EPIC-|STORY-|\bepics?\b|\bstor(y|ies)\b|docs/|\b[DCH]-[0-9]{2}\b" -- . ':!CLAUDE.md' ':!.gitignore' ':!Makefile' ':!src/survey/*.csv' ':!src/survey/patches.tsv'`
-  finds anything (the CSVs and `patches.tsv` are excluded for game and archive names such as *New Zealand Story* or `EPIC.ZIP`).
+  `git grep -IiE "EPIC-|STORY-|\bepics?\b|\bstor(y|ies)\b|docs/|\b[DCH]-[0-9]{2}\b" -- . ':!CLAUDE.md' ':!.gitignore' ':!Makefile' ':!src/survey/*.csv' ':!src/survey/patches.tsv' ':!src/survey/archive*.tsv' ':!src/survey/publishers.tsv'`
+  finds anything (the CSVs, `patches.tsv`, `archive.tsv`, `archive-items.tsv` and `publishers.tsv` are excluded for game and archive names such as *New Zealand Story* or `EPIC.ZIP`).
 
 ## Conventions and gotchas
 

@@ -5,7 +5,10 @@ Usage: catalogue.py [<out.csv>]        (default src/survey/catalogue.csv)
 
 Reads the mirror (MIRROR in tools/dev/dev.cfg, made by mirror.py), never the site: the list
 (site/fromhd3.php), every game's page (site/SCRSH/*.html) and PP's categories
-(site/agcat.html). Writes one row per record of the list, in the list's order.
+(site/agcat.html). Writes one row per record of the list, in the list's order. A record keeps
+the row number it has in the table already (by name and page): the list puts new records first,
+and the row is the key of every other table, of the snapshots and of the website's anchors. A new
+record gets the next number after the highest; a removed record's number is not given again.
 
 PP's text stays in the mirror, never copied: a row keeps the list's own cells, the
 download names, and what is read from the page with the glossary of
@@ -234,11 +237,16 @@ def main() -> int:
     site = m / "site"
     records = read_list(site)
     agcat = read_agcat(site)
-    stamp = next((l.split("\t")[0] for l in (m / "manifest.tsv").read_text().splitlines()
+    stamp = next((l.split("\t")[0] for l in reversed((m / "manifest.tsv").read_text().splitlines())
                   if l.split("\t")[1] == SITE_URL + "fromhd3.php"), "?")
+    known = {(r["name"], r["page"]): int(r["row"]) for r in csv.DictReader(out.open())} if out.is_file() else {}
+    last = max(known.values(), default=0)
     rows = []
-    for i, (name, page, cells) in enumerate(records, 1):
-        row = {"row": str(i), "name": name, "page": page, "url": SITE_URL + page}
+    for name, page, cells in records:
+        if (name, page) not in known:
+            last += 1
+            known[(name, page)] = last
+        row = {"row": str(known[(name, page)]), "name": name, "page": page, "url": SITE_URL + page}
         row.update(dict(zip(LIST_COLUMNS, cells)))
         row.update(read_page(site, page))
         row.update(parse_code(row["cat_code"]))

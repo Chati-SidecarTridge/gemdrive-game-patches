@@ -213,3 +213,4 @@ row	name	verdict	reason
 1736	Defender 2	fix	runs from the GEMDOS drive with its START.TOS built for it (tools/build_gos4.py), in Hatari on an ST with TOS 1.04
 1809	Internatianal Karate	fix	runs from the GEMDOS drive with its START.TOS built for it (tools/build_gos4.py), in Hatari on an ST with TOS 1.04
 1824	F16 Falcon	fix	runs from the GEMDOS drive with its START.TOS built for it (tools/build_gos4.py), in Hatari on an ST with TOS 1.04 with 2 MB: its launcher puts GOS at $1C0100
+1833	Space Harrier enhanced	as it is	needs a blitter: on an ST it stops at its own message "A hardware BLITTER is required"; on an STE (TOS 1.62) it runs from the GEMDOS drive to its high scores and its demo (runs/20261130-225459-ste-162-gemdrive-1833-space-harrier-enhanced)

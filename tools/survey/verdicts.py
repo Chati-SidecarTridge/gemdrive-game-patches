@@ -100,8 +100,9 @@ def main() -> int:
     for g in games:
         run, answer, finding = runs.get(g["row"], {}), answers.get(g["row"]), findings.get(g["row"])
         ref = ppdriver.get(g["row"])
-        if re.search(r"\bSTE\b", g["name"]) and g["row"] in ste:
-            run = ste[g["row"]]
+        if g["row"] in ste and (re.search(r"\bSTE\b", g["name"])
+                                or (finding and ste[g["row"]]["run"] in finding["reason"])):
+            run = ste[g["row"]]  # an STE game, or one whose finding rests on its STE run (a blitter)
         g["run"] = run.get("run", "")
         # a run that reads C: by sectors corrects classify.py's access, found in the programs' code
         # (Crystals of Arborea's START.PRG: no sector-access signature, Getbpb(2) in a loop when run)
